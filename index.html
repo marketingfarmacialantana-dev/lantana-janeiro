@@ -197,9 +197,12 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px}
 .final p{margin:0 0 26px;font-size:18px;color:#d6eef1}
 .leito{position:relative;height:260px;margin-top:20px}
 .leito .areia{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px}
-.bau{position:absolute;left:50%;bottom:40px;width:190px;margin-left:-95px;z-index:2}
-.bau .tampa{transform-origin:20px 62px;animation:abre 4s ease-in-out infinite}
-@keyframes abre{0%,30%,100%{transform:rotate(0)}45%,85%{transform:rotate(-14deg)}}
+.bau{position:absolute;left:50%;bottom:34px;width:280px;margin-left:-140px;z-index:2}
+.bau .tampa{transform-origin:60px 100px;animation:abre 4s ease-in-out infinite}
+@keyframes abre{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+.pisca{transform-box:fill-box;transform-origin:center;animation:pisca 2.2s ease-in-out infinite}
+.pisca.p2{animation-delay:-.6s}.pisca.p3{animation-delay:-1.2s}.pisca.p4{animation-delay:-1.7s}
+@keyframes pisca{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:1}}
 .brilhob{position:absolute;left:50%;bottom:90px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(#ffc94a90,#ffc94a00 65%);animation:pulsa 4s ease-in-out infinite}
 .alga{position:absolute;bottom:60px;width:40px;transform-origin:bottom center;animation:alga 4s ease-in-out infinite alternate}
 @keyframes alga{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
@@ -347,17 +350,35 @@ footer a{text-decoration:none}
   <svg class="alga" style="left:20%;height:110px;animation-delay:-1.5s" viewBox="0 0 40 150"><path d="M20 150 C5 120 35 100 18 70 S30 25 20 0" stroke="#4cc08a" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
   <svg class="alga" style="right:16%;height:170px;animation-delay:-.8s" viewBox="0 0 40 150"><path d="M20 150 C5 120 35 100 18 70 S30 25 20 0" stroke="#2f9e6a" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
   <svg class="alga" style="right:23%;height:100px;animation-delay:-2.4s" viewBox="0 0 40 150"><path d="M20 150 C5 120 35 100 18 70 S30 25 20 0" stroke="#ff8f70" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
-  <svg class="bau" viewBox="0 0 190 140">
-   <ellipse cx="95" cy="132" rx="90" ry="8" fill="#0003"/>
-   <rect x="20" y="62" width="150" height="70" rx="8" fill="#8a5a2b"/>
-   <rect x="20" y="62" width="150" height="14" fill="#6e4520"/>
-   <rect x="34" y="62" width="12" height="70" fill="#d9a441"/><rect x="144" y="62" width="12" height="70" fill="#d9a441"/>
-   <rect x="85" y="72" width="20" height="24" rx="4" fill="#ffc94a"/>
+  <svg class="bau" viewBox="0 0 280 180" overflow="visible">
+   <ellipse cx="140" cy="172" rx="132" ry="9" fill="#0003"/>
+   <!-- tampa aberta, atrás -->
    <g class="tampa">
-    <circle cx="70" cy="58" r="10" fill="#ffc94a"/><circle cx="92" cy="54" r="11" fill="#ffd970"/><circle cx="114" cy="58" r="10" fill="#ffc94a"/>
-    <path d="M20 62 V40 Q95 4 170 40 V62Z" fill="#a06a35"/>
-    <path d="M34 62 V31 h12 V62Z M144 62 V31 h12 V62Z" fill="#d9a441"/>
+    <path d="M60 100 L50 44 Q120 0 205 30 L220 100Z" fill="#a06a35"/>
+    <path d="M72 100 L63 40 h12 L84 100Z M190 100 L186 26 h12 L202 100Z" fill="#d9a441"/>
+    <path d="M60 100 L50 44 Q120 0 205 30 L220 100Z" fill="none" stroke="#6e4520" stroke-width="3"/>
    </g>
+   <!-- tesouro -->
+   <g>
+    <path d="M112 84 L116 58 L127 72 L137 52 L147 72 L158 58 L162 84Z" fill="#ffd970" stroke="#d9a441" stroke-width="2"/>
+    <circle cx="137" cy="74" r="4.5" fill="#e0457b"/><circle cx="122" cy="78" r="3" fill="#2b9ad7"/><circle cx="152" cy="78" r="3" fill="#2f9e6a"/>
+    <g fill="#ffc94a" stroke="#d9a441" stroke-width="2"><circle cx="78" cy="96" r="12"/><circle cx="98" cy="88" r="12"/><circle cx="118" cy="92" r="12"/><circle cx="160" cy="92" r="12"/><circle cx="180" cy="88" r="12"/><circle cx="200" cy="96" r="12"/><circle cx="140" cy="96" r="12"/><circle cx="90" cy="76" r="10"/><circle cx="188" cy="74" r="10"/></g>
+    <path d="M84 70 l8 -10 l8 10 l-8 12z" fill="#2f9e6a" stroke="#fff" stroke-width="1.5"/>
+    <path d="M176 64 l7 -9 l7 9 l-7 11z" fill="#e0457b" stroke="#fff" stroke-width="1.5"/>
+    <path d="M200 80 l6 -8 l6 8 l-6 9z" fill="#2b9ad7" stroke="#fff" stroke-width="1.5"/>
+   </g>
+   <!-- caixa -->
+   <rect x="60" y="98" width="160" height="72" rx="8" fill="#8a5a2b"/>
+   <rect x="60" y="98" width="160" height="14" fill="#6e4520"/>
+   <rect x="74" y="98" width="12" height="72" fill="#d9a441"/><rect x="194" y="98" width="12" height="72" fill="#d9a441"/>
+   <rect x="130" y="110" width="20" height="24" rx="4" fill="#ffc94a"/><circle cx="140" cy="120" r="3" fill="#6e4520"/>
+   <!-- colar de pérolas pendurado -->
+   <g fill="#fff8ee" stroke="#e8dcc8"><circle cx="96" cy="100" r="4"/><circle cx="99" cy="108" r="4"/><circle cx="104" cy="115" r="4"/><circle cx="111" cy="120" r="4"/><circle cx="119" cy="122" r="4"/><circle cx="127" cy="120" r="4"/></g>
+   <!-- moedas caídas na areia -->
+   <g fill="#ffc94a" stroke="#d9a441" stroke-width="2"><ellipse cx="34" cy="168" rx="11" ry="5"/><ellipse cx="36" cy="162" rx="11" ry="5"/><ellipse cx="52" cy="172" rx="10" ry="4.5"/><ellipse cx="236" cy="170" rx="11" ry="5"/><ellipse cx="252" cy="166" rx="10" ry="4.5"/><circle cx="238" cy="152" r="9"/></g>
+   <path d="M18 160 l6 -8 l6 8 l-6 9z" fill="#e0457b" stroke="#fff" stroke-width="1.5"/>
+   <!-- brilhos -->
+   <g fill="#fff"><path class="pisca" d="M137 30 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/><path class="pisca p2" d="M70 62 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path class="pisca p3" d="M214 56 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5z"/><path class="pisca p4" d="M250 140 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/></g>
   </svg>
   <svg class="areia" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 50 Q150 10 300 40 T600 35 T900 45 T1200 30 V120 H0Z" fill="#e9d6ae"/><path d="M0 75 Q200 50 400 70 T800 65 T1200 60 V120 H0Z" fill="#dcc292" opacity=".5"/></svg>
  </div>
@@ -410,7 +431,7 @@ footer a{text-decoration:none}
 {
 /* ===== CONFIGURAÇÃO: tudo o que muda fica aqui ===== */
 const CONFIG = {
-  validade: '31/01',                       // CONFIRMAR
+  validade: '31/01',
   whatsapp: '5531992250059',
   frete: 'O valor do frete e o prazo de entrega aparecem no carrinho, de acordo com o seu CEP.', // CONFIRMAR condições por região
   rt: 'Andrea Kamizaki Lima, CRF-MG 12.045',
@@ -499,8 +520,22 @@ document.getElementById('raios').innerHTML = raios(12);
 
 /* o mar: bolhas e peixes em cada camada */
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cores = ['#ffc94a', '#ff8f70', '#a2dce1', '#ffd9ea'];
-const peixe = (c, w) => `<svg width="${w}" height="${w * .55}" viewBox="0 0 80 44"><path d="M58 22 L80 6 V38Z" fill="${c}"/><ellipse cx="34" cy="22" rx="30" ry="18" fill="${c}"/><path d="M28 6 Q38 -2 46 8" fill="${c}"/><circle cx="16" cy="18" r="4" fill="#fff"/><circle cx="15" cy="18" r="2" fill="#0d3b40"/><path d="M36 10 Q42 22 36 34" stroke="#ffffff70" stroke-width="3" fill="none"/></svg>`;
+/* espécies (todas desenhadas olhando para a esquerda) */
+const olho = (x, y, r = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x - r * .3}" cy="${y}" r="${r * .55}" fill="#0d3b40"/>`;
+const ESPECIES = [
+ // peixe-palhaço
+ [80, 50, `<path d="M60 25 L78 10 Q74 25 78 40Z" fill="#ff7a1a" stroke="#1d1d1d" stroke-width="1.5"/><path d="M30 8 Q42 -2 52 10" fill="#ff7a1a" stroke="#1d1d1d" stroke-width="1.5"/><ellipse cx="34" cy="25" rx="28" ry="16" fill="#ff7a1a"/><path d="M18 11 Q14 25 18 39 L24 40 Q19 25 24 10Z M38 9 Q33 25 38 41 L46 40 Q41 25 46 10Z M58 15 Q55 25 58 35 L62 32 Q60 25 62 18Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/>${olho(12, 21)}<path d="M8 30 Q12 32 15 30" stroke="#1d1d1d" stroke-width="1.5" fill="none"/>`],
+ // cirurgião-azul
+ [80, 50, `<path d="M60 25 L79 10 V40Z" fill="#ffd23f"/><ellipse cx="34" cy="25" rx="29" ry="18" fill="#2b5bd7"/><path d="M14 18 Q34 6 56 20 Q44 18 40 26 Q30 34 20 28 Q30 26 32 20 Q24 16 14 18Z" fill="#14205e"/><path d="M24 7 Q40 2 54 12" stroke="#14205e" stroke-width="4" fill="none" stroke-linecap="round"/>${olho(13, 21)}`],
+ // peixe-anjo
+ [70, 70, `<path d="M48 35 L66 24 V46Z" fill="#ffd23f"/><path d="M8 35 Q22 12 40 4 Q34 20 50 35 Q34 50 40 66 Q22 58 8 35Z" fill="#ffd23f"/><path d="M40 4 L46 -2 M40 66 L46 72" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M22 16 Q18 35 22 54 M32 9 Q27 35 32 61" stroke="#1d1d1d" stroke-width="5" fill="none"/>${olho(14, 31, 3.5)}`],
+ // baiacu
+ [70, 56, `<path d="M52 28 L68 18 V38Z" fill="#e8a93a"/><g stroke="#c98a22" stroke-width="2.5" stroke-linecap="round"><path d="M28 6 V1 M40 8 L43 3 M16 9 L13 4 M50 16 L55 13 M28 50 V55 M40 48 L43 53 M16 47 L13 52"/></g><circle cx="30" cy="28" r="22" fill="#f2c14e"/><path d="M12 34 Q30 52 48 34 Q30 44 12 34Z" fill="#fff3cf"/><circle cx="26" cy="20" r="2" fill="#c98a22"/><circle cx="36" cy="16" r="2" fill="#c98a22"/><circle cx="40" cy="26" r="2" fill="#c98a22"/>${olho(17, 24, 6)}<circle cx="10" cy="32" r="2.5" fill="#d35b3a"/>`],
+ // peixe-borboleta
+ [76, 56, `<path d="M56 28 L74 18 V38Z" fill="#ffd23f"/><ellipse cx="34" cy="28" rx="25" ry="22" fill="#ffd23f"/><path d="M18 8 Q14 28 18 48" stroke="#1d1d1d" stroke-width="6" fill="none"/><circle cx="46" cy="22" r="5" fill="#1d1d1d"/><circle cx="46" cy="22" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 30 L2 31" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>${olho(16, 25, 3.5)}`]
+];
+const peixe = (n, w) => { const [vw, vh, d] = ESPECIES[n % ESPECIES.length]; return `<svg width="${w}" height="${w * vh / vw}" viewBox="0 0 ${vw} ${vh}" overflow="visible">${d}</svg>`; };
+let nPeixe = 0;
 let semente = 7;
 const rnd = () => (semente = (semente * 9301 + 49297) % 233280) / 233280;
 if (!calmo) document.querySelectorAll('[data-bolhas]').forEach((s, k) => {
@@ -518,7 +553,7 @@ if (!calmo) document.querySelectorAll('[data-bolhas]').forEach((s, k) => {
     f.style.top = (12 + rnd() * 70) + '%';
     f.style.animationDuration = (18 + rnd() * 14) + 's';
     f.style.animationDelay = (-rnd() * 20) + 's';
-    f.innerHTML = `<div style="transform:scaleX(${volta ? 1 : -1})">${peixe(cores[(j + k) % 4], 40 + rnd() * 30)}</div>`;
+    f.innerHTML = `<div style="transform:scaleX(${volta ? 1 : -1})">${peixe(nPeixe++, 50 + rnd() * 26)}</div>`;
     s.prepend(f);
   }
 });

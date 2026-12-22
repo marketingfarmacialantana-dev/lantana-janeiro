@@ -1,0 +1,9 @@
+# Arquivos sem uso no site
+assets/img/logo-lantana-claro.png
+assets/img/kamy-recorte.webp
+assets/img/_chk*
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
